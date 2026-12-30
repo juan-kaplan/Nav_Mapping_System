@@ -58,13 +58,6 @@ Since a new map was added, rebuild the workspace to ensure it is installed corre
 colcon build
 ```
 
-### 2. Launch State Machine
-In a new terminal, source the workspace and launch the State Machine. This will launch the map publisher, localization, and navigator nodes.
-```bash
-source install/setup.bash
-ros2 launch state_machine state_machine.launch.py
-```
-
 ### 2. Launch Environment
 If the simulation is not already running, launch it in a new terminal:
 ```bash
@@ -72,6 +65,13 @@ source install/setup.bash
 ros2 launch turtlebot3_custom_simulation custom_casa.launch.py
 ```
 
-### 3. Set Initial Pose and Goal in Rviz
+### 3. Launch State Machine
+In a new terminal, source the workspace and launch the State Machine. This will launch the map publisher, localization, and navigator nodes.
+```bash
+source install/setup.bash
+ros2 launch state_machine state_machine.launch.py
+```
+
+### 4. Set Initial Pose and Goal in Rviz
 1.  **Initial Pose**: Use the "2D Pose Estimate" tool in Rviz to set the initial pose of the robot to match its position in the simulation.
 2.  **Goal Pose**: Use the "2D Goal Pose" tool in Rviz to set a destination. The State Machine will calculate a path and navigate the robot to the goal.
